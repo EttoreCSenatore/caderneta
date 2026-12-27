@@ -1,3 +1,5 @@
+# PAUSADO: `open-pull-requests-limit: 0` desliga as atualizações de versão. Para religar, reverta o commit que pôs
+# esta linha. Alertas e correções de segurança têm configuração própria e não mudam aqui.
 # Dependabot (MO.1): PRs que atualizam as dependências. A CI testa cada PR; nada vai para a main sem ela verde.
 #
 # Espera de 7 dias (cooldown): uma atualização de versão só propõe uma versão publicada há pelo menos
@@ -17,7 +19,7 @@ updates:
       timezone: America/Sao_Paulo
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       python-menores:
         update-types: [minor, patch]
@@ -31,7 +33,7 @@ updates:
       timezone: America/Sao_Paulo
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       web-menores:
         update-types: [minor, patch]
@@ -45,7 +47,7 @@ updates:
       timezone: America/Sao_Paulo
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       documentacao-menores:
         update-types: [minor, patch]
@@ -53,6 +55,7 @@ updates:
   # As Actions ficam fixadas pelo commit, com a versão em comentário; o Dependabot atualiza os dois.
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0
     schedule:
       interval: monthly
     cooldown:
@@ -65,6 +68,7 @@ updates:
   # fora do alcance do Dependabot: scripts/checar-fixacao.py reprova o PR até ele ser igualado à mão.
   - package-ecosystem: docker
     directory: /deploy
+    open-pull-requests-limit: 0
     schedule:
       interval: monthly
     cooldown:
@@ -83,6 +87,7 @@ updates:
   # (scripts/checar-fixacao.py também confere o da CI, que o Dependabot não alcança).
   - package-ecosystem: docker-compose
     directories: [/infra, /deploy]
+    open-pull-requests-limit: 0
     schedule:
       interval: monthly
     cooldown:
